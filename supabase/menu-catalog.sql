@@ -47,3 +47,5 @@ from (values
   ('Cappuccino', 'Espresso, steamed milk, soft cocoa finish', 320, 'Drinks', 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85', 'Fresh / 5 min')
 ) as seed(name, description, price, category, image_url, service_note)
 where not exists (select 1 from public.menu_items existing where lower(existing.name) = lower(seed.name));
+
+grant select on public.menu_items to anon, authenticated;

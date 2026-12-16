@@ -155,6 +155,7 @@ create policy "Public can read available menu items"
   on public.menu_items for select
   to anon, authenticated
   using (is_available = true);
+grant select on public.menu_items to anon, authenticated;
 
 drop policy if exists "Anyone can request a reservation" on public.reservations;
 revoke insert on public.reservations from anon, authenticated;
